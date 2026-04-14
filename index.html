@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beam Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Beam Calculator</p>
+        <h1>Timoshenko beam analysis with live response plots.</h1>
+        <p class="hero-copy">
+          Add spans, supports, internal pins and mixed loading. The model updates whenever the input changes and the
+          output view stacks separate loading, deflected shape, moment, shear and solver-model diagrams.
+        </p>
+      </div>
+      <div class="solver-status" id="solverStatus">Waiting for solve...</div>
+    </section>
+
+    <section class="layout">
+      <div class="panel-stack">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Beam Types</h2>
+            <button type="button" class="ghost-button" data-add-row="beamTypes">Add Type</button>
+          </div>
+          <div id="beamTypesTable" class="table-wrap"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Spans</h2>
+            <button type="button" class="ghost-button" data-add-row="spans">Add Span</button>
+          </div>
+          <div id="spansTable" class="table-wrap"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Supports</h2>
+            <button type="button" class="ghost-button" data-add-row="supports">Add Support</button>
+          </div>
+          <div id="supportsTable" class="table-wrap"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Internal Pins</h2>
+            <button type="button" class="ghost-button" data-add-row="pins">Add Pin</button>
+          </div>
+          <div id="pinsTable" class="table-wrap"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Loading (kN or kN/m)</h2>
+            <button type="button" class="ghost-button" data-add-row="loads">Add Load</button>
+          </div>
+          <div id="loadsTable" class="table-wrap"></div>
+        </section>
+      </div>
+
+      <div class="panel-stack">
+        <section class="panel output-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Output</h2>
+              <p class="subtle">Spans, loading, deflected shape, moment, shear and solver model are shown as separate diagrams.</p>
+            </div>
+          </div>
+          <svg id="beamSvg" viewBox="0 0 960 420" role="img" aria-label="Beam response diagram"></svg>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Response Summary</h2>
+          </div>
+          <div id="spanSummary" class="span-summary"></div>
+          <div id="poiTable" class="poi-table-wrap"></div>
+          <div id="extremaCards" class="extrema-grid"></div>
+          <div id="supportSummary" class="text-summary"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Debug</h2>
+          </div>
+          <div id="debugSummary" class="text-summary"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
